@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id),num=v=>parseInt(String(v).replace(/\D/g,
 const today=()=>new Date(Date.now()+252e5).toISOString().slice(0,10),hari=d=>new Date(d+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long'});
 const list=new Map();
 const kurir=()=>Object.values(window.kurirData).filter(k=>k&&k.role==='kurir').map(k=>k.nama||k.username||'');
-onValue(ref(db,'users'),s=>{window.kurirData=s.val()||{};$('kurirs').replaceChildren(...kurir().sort().map(n=>new Option(n)))});
+onValue(ref(db,'users'),s=>{window.kurirData=s.val()||{};if(document.activeElement===$('deposit-kurir'))saran()});
 
 $('lg').onsubmit=async e=>{e.preventDefault();const u=$('u').value.trim().toLowerCase(),p=$('p').value.trim(),b=$('go');b.disabled=true;b.textContent='Memeriksa...';
  const cocok=x=>x&&(x.username||'').trim().toLowerCase()===u&&(x.password||'').trim()===p;
@@ -24,11 +24,11 @@ const fmt=e=>e.target.value=num(e.target.value)?num(e.target.value).toLocaleStri
 $('order-amount').oninput=$('deposit-amount').oninput=fmt;
 $('order-date').value=$('deposit-date').value=today();
 ($('deposit-date').onchange=()=>$('deposit-day').textContent=$('deposit-date').value?hari($('deposit-date').value):'')();
-function draw(){$('d-list').replaceChildren(...[...list].map(([n,a])=>{const li=document.createElement('li'),s=document.createElement('span'),r=document.createElement('span'),x=document.createElement('button');s.textContent=n;r.textContent=rp(a);x.textContent='Hapus';x.onclick=()=>{list.delete(n);draw()};r.append(x);li.append(s,r);return li}))}
+function draw(){$('d-kosong').classList.toggle('hidden',list.size>0);$('d-list').replaceChildren(...[...list].map(([n,a])=>{const li=document.createElement('li'),s=document.createElement('span'),r=document.createElement('span'),x=document.createElement('button');s.textContent=n;r.textContent=rp(a);x.textContent='Hapus';x.onclick=()=>{list.delete(n);draw()};r.append(x);li.append(s,r);return li}))}
 const rapi=v=>v.trim().replace(/\s+/g,' ').toLowerCase();
 function tambah(){const q=rapi($('deposit-kurir').value),n=kurir().find(k=>rapi(k)===q),a=num($('deposit-amount').value);
  if(!n)return window.toast('Pilih nama kurir dari daftar.');if(!a)return window.toast('Isi nominal deposit.');
- list.set(n,a);$('deposit-kurir').value=$('deposit-amount').value='';draw();return true}
+ list.set(n,a);window.toast('Disimpan. Tekan Kirim deposit untuk mengirim.');$('deposit-kurir').value=$('deposit-amount').value='';draw();return true}
 $('d-add').onclick=()=>tambah();
 $('d-send').onclick=e=>{const btn=e.currentTarget,date=$('deposit-date').value;
  if(($('deposit-kurir').value.trim()||$('deposit-amount').value)&&!tambah())return;
@@ -36,3 +36,16 @@ $('d-send').onclick=e=>{const btn=e.currentTarget,date=$('deposit-date').value;
  kirim(btn,'saveDeposit',{date,day:hari(date),items:[...list].map(([nama,amount])=>({nama,amount})),timezone:'Asia/Jakarta'},()=>{list.clear();draw()})};
 $('o-send').onclick=e=>{const date=$('order-date').value,amount=num($('order-amount').value);if(!date||!amount)return window.toast('Lengkapi data orderan.');
  kirim(e.currentTarget,'saveOrder',{date,amount},()=>$('order-amount').value='')};
+
+const inp=$('deposit-kurir'),box=$('saran');
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+function saran(){const q=inp.value.trim().toLowerCase(),hasil=[...new Set(kurir())].filter(n=>n.toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b));
+ box.replaceChildren(...hasil.map(n=>{const b=el('button',''),t=el('span',''),i=q?n.toLowerCase().indexOf(q):-1;b.type='button';b.setAttribute('role','option');
+  if(i<0)t.textContent=n;else t.append(n.slice(0,i),el('mark',n.slice(i,i+q.length)),n.slice(i+q.length));
+  b.append(el('i',(n[0]||'?').toUpperCase()),t);b.onclick=()=>{inp.value=n;tutup();$('deposit-amount').focus()};return b}));
+ if(!hasil.length)box.append(el('p','Nama kurir tidak ditemukan'));
+ box.classList.remove('hidden')}
+const tutup=()=>box.classList.add('hidden');
+inp.onfocus=inp.oninput=saran;
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.ac'))tutup()});
+inp.onkeydown=e=>{if(e.key==='Escape'||e.key==='Tab')tutup();if(e.key==='Enter'){e.preventDefault();box.querySelector('button')?.click()}};
