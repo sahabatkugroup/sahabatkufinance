@@ -25,10 +25,14 @@ $('order-amount').oninput=$('deposit-amount').oninput=fmt;
 $('order-date').value=$('deposit-date').value=today();
 ($('deposit-date').onchange=()=>$('deposit-day').textContent=$('deposit-date').value?hari($('deposit-date').value):'')();
 function draw(){$('d-list').replaceChildren(...[...list].map(([n,a])=>{const li=document.createElement('li'),s=document.createElement('span'),r=document.createElement('span'),x=document.createElement('button');s.textContent=n;r.textContent=rp(a);x.textContent='Hapus';x.onclick=()=>{list.delete(n);draw()};r.append(x);li.append(s,r);return li}))}
-$('d-add').onclick=()=>{const q=$('deposit-kurir').value.trim().toLowerCase(),n=kurir().find(k=>k.toLowerCase()===q),a=num($('deposit-amount').value);
+const rapi=v=>v.trim().replace(/\s+/g,' ').toLowerCase();
+function tambah(){const q=rapi($('deposit-kurir').value),n=kurir().find(k=>rapi(k)===q),a=num($('deposit-amount').value);
  if(!n)return window.toast('Pilih nama kurir dari daftar.');if(!a)return window.toast('Isi nominal deposit.');
- list.set(n,a);$('deposit-kurir').value=$('deposit-amount').value='';draw()};
-$('d-send').onclick=e=>{const date=$('deposit-date').value;if(!date||!list.size)return window.toast('Lengkapi data deposit.');
- kirim(e.currentTarget,'saveDeposit',{date,day:hari(date),items:[...list].map(([nama,amount])=>({nama,amount})),timezone:'Asia/Jakarta'},()=>{list.clear();draw()})};
+ list.set(n,a);$('deposit-kurir').value=$('deposit-amount').value='';draw();return true}
+$('d-add').onclick=()=>tambah();
+$('d-send').onclick=e=>{const btn=e.currentTarget,date=$('deposit-date').value;
+ if(($('deposit-kurir').value.trim()||$('deposit-amount').value)&&!tambah())return;
+ if(!date||!list.size)return window.toast('Isi tanggal, nama kurir, dan nominal.');
+ kirim(btn,'saveDeposit',{date,day:hari(date),items:[...list].map(([nama,amount])=>({nama,amount})),timezone:'Asia/Jakarta'},()=>{list.clear();draw()})};
 $('o-send').onclick=e=>{const date=$('order-date').value,amount=num($('order-amount').value);if(!date||!amount)return window.toast('Lengkapi data orderan.');
  kirim(e.currentTarget,'saveOrder',{date,amount},()=>$('order-amount').value='')};
