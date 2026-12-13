@@ -18,6 +18,8 @@ window.navigateTo=(id,push=true)=>{
 function tab(aju){$('v-data').classList.toggle('hidden',aju);$('v-aju').classList.toggle('hidden',!aju);$('t-data').classList.toggle('on',!aju);$('t-aju').classList.toggle('on',aju);if(aju)window.muatStatusPengajuan()}
 window.masuk=()=>{const s=sesi();if(s){$('nama').textContent=s.nama;$('peran').textContent=s.kategori;$('m-dep').classList.toggle('hidden',s.kategori==='HRD')}navigateTo(s?'screen-admin-dashboard':'screen-login',false)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)navigateTo(b.dataset.go)});
+$('sv-kembali').onclick=()=>{if(!window.svInnerBack?.())navigateTo('screen-admin-dashboard')};
+new MutationObserver(()=>$('sv-judul').textContent=document.querySelector('#sv-a-root .sv-hero[style] h3')?.textContent||'Sahabatku Saving').observe($('sv-a-root'),{childList:true,subtree:true});
 $('t-data').onclick=()=>tab(false);$('t-aju').onclick=()=>tab(true);$('sp-filter-bulan').value=new Date(Date.now()+252e5).toISOString().slice(0,7);
 $('sp-filter-bulan').onchange=()=>window.muatStatusPengajuan();
 $('eye').onclick=()=>$('p').type=$('p').type==='password'?'text':'password';
