@@ -101,3 +101,8 @@ input,select,textarea{font-size:16px!important}
 body{background-attachment:scroll}
 #saran{max-height:216px}
 }
+/* super ringan: tanpa animasi, langsung tampil */
+#splash{display:none!important}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.menu button:active,.btn:active{transform:none;opacity:.75}
+.box,.menu button{box-shadow:0 2px 8px #1340a012}
