@@ -5,11 +5,11 @@ window.muatStatusPengajuan=async()=>{};
 window.kurirData={};window.getCloudKurirList=()=>window.kurirData;
 window.navigateTo=(id,push=true)=>{
   const s=sesi();if(!s)id='screen-login';
-  if(id==='screen-admin-order-deposit'&&s.kategori==='HRD')id='screen-admin-dashboard';
+  if(['screen-admin-order-deposit','screen-input-orderan'].includes(id)&&s.kategori==='HRD')id='screen-admin-dashboard';
   document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('active',e.id===id));
   document.body.classList.toggle('in',!!s);
   document.querySelectorAll('#side [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
-  document.querySelector('.s-dep').classList.toggle('hidden',s?.kategori==='HRD');
+  document.querySelectorAll('.s-dep,#m-dep,#m-ord').forEach(b=>b.classList.toggle('hidden',s?.kategori==='HRD'));
   if(push)history.pushState({id},'');scrollTo(0,0);
   if(id==='screen-kas')window.muatKas?.();
   if(id==='screen-admin-saving'){tab(false);window.muatSavingAdmin?.()}
