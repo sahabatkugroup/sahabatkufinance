@@ -29,6 +29,6 @@ let dp;const dls=document.querySelectorAll('.dl');
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)dls.forEach(x=>x.classList.add('hidden'));
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
 addEventListener('appinstalled',()=>dls.forEach(x=>x.classList.add('hidden')));
-dls.forEach(x=>x.onclick=()=>{if(dp){dp.prompt();dp=null}else toast('Buka menu browser, lalu pilih "Tambahkan ke layar utama".')});
+dls.forEach(x=>x.onclick=()=>{if(dp){dp.prompt();dp=null}else toast(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Di Safari, tekan tombol Bagikan, lalu pilih "Tambah ke Layar Utama".':'Buka menu browser, lalu pilih "Tambahkan ke layar utama".')});
 addEventListener('load',()=>{masuk();window.lucide?.createIcons()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
