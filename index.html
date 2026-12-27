@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sahabatku Finance</title><meta name="theme-color" content="#8a6800"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sahabatku Finance"><meta name="format-detection" content="telephone=no"><link rel="icon" type="image/png" href="favicon-48.png">
+<link rel="stylesheet" href="tailwind-built.css"><link rel="stylesheet" href="sd.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"></head><body>
+<div id="splash" aria-hidden="true"><img src="icon-192.png" alt=""></div>
+<aside id="side"><div class="brand"><img src="icon-192.png" alt=""><b>Sahabatku Finance</b></div>
+<button data-go="screen-admin-dashboard"><i data-lucide="home"></i>Beranda</button>
+<button data-go="screen-admin-order-deposit" class="s-dep"><i data-lucide="clipboard-list"></i>Input Deposit</button>
+<button data-go="screen-input-orderan" class="s-dep"><i data-lucide="file-spreadsheet"></i>Input Orderan</button>
+<button data-go="screen-kas"><i data-lucide="coins"></i>Kas Tabungan</button>
+<button data-go="screen-admin-saving"><i data-lucide="piggy-bank"></i>Sahabatku Saving</button></aside>
+<section id="screen-login" class="pg"><div class="lg-top"><button type="button" class="dl" aria-label="Pasang aplikasi"><i data-lucide="download"></i></button><img src="icon-512.png" alt="Logo Sahabatku Finance"><h1>Sahabatku Finance</h1><p>Kelola deposit, kas, dan simpanan</p></div>
+<form id="lg" class="box"><h2>Masuk owner / admin</h2><label>Username<input id="u" autocomplete="username" autocapitalize="off" required></label>
+<label>Password<span class="pw"><input id="p" type="password" autocomplete="current-password" required><button type="button" id="eye">Lihat</button></span></label>
+<button class="btn" id="go">Masuk</button></form></section>
+<section id="screen-admin-dashboard" class="pg"><header class="hero"><img src="icon-192.png" alt=""><div><small>Selamat datang</small><b id="nama"></b><small id="peran"></small></div><button type="button" class="dl" aria-label="Pasang aplikasi"><i data-lucide="download"></i></button><button id="out" aria-label="Keluar"><i data-lucide="log-out"></i></button></header>
+<nav class="menu">
+<button data-go="screen-admin-order-deposit" id="m-dep" class="main"><i data-lucide="clipboard-list"></i><span>Input Deposit<small>Deposit kurir</small></span></button>
+<button data-go="screen-input-orderan" id="m-ord" class="main"><i data-lucide="file-spreadsheet"></i><span>Input Orderan<small>Orderan harian</small></span></button>
+<button data-go="screen-kas"><i data-lucide="coins"></i><span>Kas Tabungan<small>Catatan kas dan tabungan</small></span></button>
+<button data-go="screen-admin-saving"><i data-lucide="piggy-bank"></i><span>Sahabatku Saving<small>Simpanan dan pengajuan</small></span><em id="sv-menu-badge" class="hidden">!</em></button>
+</nav></section>
+<section id="screen-admin-order-deposit" class="pg"><header class="bar"><button data-go="screen-admin-dashboard" aria-label="Kembali"><i data-lucide="arrow-left"></i></button><b>Input Deposit</b></header>
+<div class="box"><h2>Deposit kurir</h2><label>Tanggal <b id="deposit-day"></b><input type="date" id="deposit-date"></label>
+<div class="ac"><label for="deposit-kurir">Nama kurir</label><input id="deposit-kurir" placeholder="Ketik nama kurir" autocomplete="off"><div id="saran" class="hidden" role="listbox"></div></div>
+<label>Nominal (Rp)<input id="deposit-amount" inputmode="numeric" placeholder="0"></label><button class="btn ghost" id="d-add">Simpan Deposit</button></div>
+<div class="box"><h2>Siap dikirim</h2><p id="d-kosong">Belum ada deposit yang disimpan.</p><ul id="d-list"></ul><button class="btn" id="d-send">Kirim deposit</button></div></section>
+<section id="screen-input-orderan" class="pg"><header class="bar"><button data-go="screen-admin-dashboard" aria-label="Kembali"><i data-lucide="arrow-left"></i></button><b>Input Orderan</b></header>
+<div class="box"><h2>Orderan harian</h2><label>Tanggal<input type="date" id="order-date"></label><label>Total order<input id="order-amount" inputmode="numeric" placeholder="0"></label><button class="btn" id="o-send">Kirim orderan</button></div></section>
+<section id="screen-kas" class="pg"><header class="bar"><button data-go="screen-admin-dashboard" aria-label="Kembali"><i data-lucide="arrow-left"></i></button><b>Kas Tabungan</b></header><div id="kas-root"></div></section>
+<section id="screen-admin-saving" class="pg"><div id="v-data"><header class="bar"><button id="sv-kembali" aria-label="Kembali"><i data-lucide="arrow-left"></i></button><b id="sv-judul">Sahabatku Saving</b></header><div id="sv-a-root"></div></div>
+<div id="v-aju" class="hidden"><header class="bar"><button data-go="screen-admin-dashboard" aria-label="Kembali"><i data-lucide="arrow-left"></i></button><b>Pengajuan Saving</b></header><div class="box"><label>Bulan riwayat<input type="month" id="sp-filter-bulan"></label></div><div id="sv-sp-box"></div></div><nav class="tabs" aria-label="Menu Saving"><button id="t-data" class="on"><i data-lucide="piggy-bank"></i>Data Saving</button><button id="t-aju"><i data-lucide="clipboard-list"></i>Pengajuan</button></nav></section>
+<div id="toast" role="status"></div>
+<script src="lucide-lite.js"></script><script src="app.js"></script>
+<script type="module" src="deposit.js"></script><script type="module" src="kas.js"></script><script type="module" src="saving.js"></script><script type="module" src="savingadmin.js"></script><script type="module" src="esavingstatement.js"></script>
+</body></html>
